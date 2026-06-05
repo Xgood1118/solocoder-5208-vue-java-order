@@ -25,6 +25,19 @@ public enum OrderStatus {
         return this.name();
     }
 
+    public static OrderStatus fromString(String value) {
+        if (value == null || value.trim().isEmpty()) {
+            return null;
+        }
+        String trimmed = value.trim();
+        for (OrderStatus status : values()) {
+            if (status.name().equalsIgnoreCase(trimmed) || status.description.equals(trimmed)) {
+                return status;
+            }
+        }
+        throw new IllegalArgumentException("未知的订单状态: " + value);
+    }
+
     public boolean canTransitionTo(OrderStatus target) {
         if (this == target) return true;
         

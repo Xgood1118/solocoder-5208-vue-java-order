@@ -104,7 +104,7 @@ public class OrderService {
         List<Order> orders = orderRepository.findAll();
 
         if (dto.getStatus() != null && !dto.getStatus().isEmpty()) {
-            OrderStatus status = OrderStatus.valueOf(dto.getStatus());
+            OrderStatus status = OrderStatus.fromString(dto.getStatus());
             orders = orders.stream().filter(o -> o.getStatus() == status).collect(Collectors.toList());
         }
 
